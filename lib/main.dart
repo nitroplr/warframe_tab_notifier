@@ -54,6 +54,8 @@ class _HomePageState extends State<HomePage> {
   bool _watching = false;
   String _status = 'Idle';
 
+  double _volume = 1.0; // 0.0 - 1.0
+
   @override
   void initState() {
     super.initState();
@@ -205,7 +207,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _ping() async {
     try {
       await _player.stop();
-      await _player.play(AssetSource('audio/success.mp3'), volume: 1.0);
+      await _player.play(AssetSource('audio/success.mp3'), volume: _volume);
     } catch (_) {
       // If sound fails, keep the app working anyway.
     }
